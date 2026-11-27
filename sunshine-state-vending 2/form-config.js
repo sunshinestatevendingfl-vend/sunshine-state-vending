@@ -4,7 +4,7 @@
       and copy the Access Key they email you.
    2. Paste it between the quotes below, replacing the PASTE text.
    ============================================================ */
-window.SSV_FORMS_KEY = 'PASTE-YOUR-WEB3FORMS-ACCESS-KEY-HERE';
+window.SSV_FORMS_KEY = "47a88958-7ff9-42da-9c04-19a82aae04a8";
 
 /* Email subject line for each form */
 window.SSV_SUBJECTS = {
