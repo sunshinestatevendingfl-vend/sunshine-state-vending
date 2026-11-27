@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /request
+
+Sitemap: https://sunshinestatevending.org/sitemap.xml

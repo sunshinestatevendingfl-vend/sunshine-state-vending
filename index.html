@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunshine State Vending</title>
+<meta name="description" content="Vending machines for South Florida businesses at $0 cost, plus step-by-step vending guides from Sunshine State Vending.">
+<link rel="canonical" href="https://sunshinestatevending.org/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sunshinestatevending.org/">
+<meta property="og:title" content="Sunshine State Vending">
+<meta property="og:description" content="Vending machines for South Florida businesses at $0 cost, plus step-by-step vending guides.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta property="og:image" content="https://sunshinestatevending.org/images/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, straight-talking young operator; no hype.
+   IDEA: a vending machine front: bold housing, glass, buttons you press. Two doors: learn vending, or host a machine.
+   PICTURE: the Sunshine State Vending logo on a cream plaque in the hero.
+   COLOUR and TYPE: the logo's palette (cream, teal, deep teal, sunshine); Bebas Neue titles, Montserrat text.
+   LAYOUT: hero with two path tiles; guides; email list; host a machine (checklist + who does what + form); about; FAQ; contact; closing band; footer. */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFF9EC,#0A2A33);--ink:light-dark(#10323B,#EAF6F7);--mute:light-dark(#4d6a72,#9fc2c8);
+--card:light-dark(#fff,#0F3B47);--line:light-dark(#d9e6e8,#1d5766);
+--teal:#1A949B;--tealtx:light-dark(#0E7077,#5fd0d6);--deep:#0B4C5F;--sun:#FDB831;--suntx:light-dark(#b07a00,#FDB831);--sunink:#3b2a00;--edge:light-dark(#0B4C5F,#05232c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Montserrat,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.in{max-width:1140px;margin:0 auto}
+.band{padding:clamp(44px,6vw,88px) max(5vw,16px)}
+h1,h2,h3,.bebas{font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1;letter-spacing:.03em;text-wrap:balance;margin:0}
+h1{font-size:clamp(50px,7vw,82px)}
+h2{font-size:clamp(40px,5vw,58px)}
+h3{font-size:32px}
+p{margin:0 0 14px}
+.lede{font-size:18px;color:var(--mute);max-width:58ch}
+.kick{display:block;font-weight:700;font-size:15px;color:var(--suntx);margin-bottom:12px}
+h1+.lede,h2+.lede,h2+p{margin-top:16px}
+.act{margin-top:24px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:14px 24px;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Bebas Neue",Impact,sans-serif;font-size:27px;letter-spacing:.04em;line-height:1;margin-right:auto;flex:none}
+.brand img{height:42px;width:auto}
+.brand .bt{white-space:nowrap;word-spacing:-.06em}.brand .bt span{color:var(--suntx)}.brand b{font-weight:400;color:var(--tealtx)}
+.links{display:flex;gap:4px 20px;font-weight:600;font-size:15px;overflow-x:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{text-decoration:none;padding:10px 0;white-space:nowrap;flex:none}
+.links a:hover{color:var(--tealtx)}
+.links .cta{background:var(--sun);color:var(--sunink);padding:10px 16px;border-radius:12px;border:2px solid var(--edge)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 22px;border-radius:14px;border:2px solid var(--edge);font:700 16px/1.2 Montserrat,system-ui,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 var(--edge);transition:transform .1s,box-shadow .1s;text-align:center}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible,.chk input:focus-visible+span{outline:3px solid var(--sun);outline-offset:3px}
+.b-teal{background:var(--teal);color:#fff}.b-sun{background:var(--sun);color:var(--sunink)}.b-deep{background:var(--deep);color:#fff}.b-white{background:#fff;color:var(--deep)}
+.btn[disabled]{opacity:.6;cursor:wait}
+
+/* hero */
+.hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1 span{color:var(--tealtx)}
+.plaque{background:#FFF9EC;border:4px solid var(--edge);border-radius:32px;box-shadow:0 10px 0 var(--edge);padding:clamp(18px,3vw,30px);width:100%;max-width:430px;margin:0 auto}
+.plaque img{display:block;width:100%;height:auto}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.path{display:flex;flex-direction:column;text-decoration:none;border:3px solid var(--edge);border-radius:18px;padding:20px;box-shadow:0 6px 0 var(--edge);transition:transform .1s,box-shadow .1s}
+.path:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--edge)}
+.path:active{transform:translateY(4px);box-shadow:0 2px 0 var(--edge)}
+.path small{display:block;font-weight:600;font-size:14px;opacity:.9}
+.path b{display:block;font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:30px;letter-spacing:.03em;line-height:1.05;margin:6px 0 12px}
+.path span{font-weight:700;font-size:15px;margin-top:auto}
+.p1{background:var(--teal);color:#fff}.p2{background:var(--sun);color:var(--sunink)}
+
+/* trust strip */
+.strip{background:var(--deep);color:#fff;padding:18px max(5vw,16px)}
+.strip .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
+.strip div{white-space:nowrap;font-weight:600;font-size:15px;line-height:1.4}
+.strip i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--sun);vertical-align:middle;margin:0 9px 0 0;position:relative;top:-.08em}
+
+/* guides */
+.guides .head{max-width:680px;margin-bottom:32px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.gcard{border:4px solid var(--edge);border-radius:26px;padding:28px;text-align:left;box-shadow:0 10px 0 var(--edge);display:flex;flex-direction:column}
+.gcard.free{background:var(--teal);color:#fff}
+.gcard.paid{background:var(--sun);color:var(--sunink)}
+.stamp{align-self:flex-start;font-size:14px;font-weight:700;padding:5px 12px;border-radius:999px;margin-bottom:14px;background:var(--deep);color:#fff}
+.paid .stamp{color:var(--sun)}
+.price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:8px 0 14px}
+.price b{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:60px;line-height:1;letter-spacing:.02em}
+.price span{font-weight:600}
+.gcard ul{list-style:none;padding:0;margin:4px 0 22px}
+.gcard li{padding:10px 0 10px 30px;position:relative;border-top:2px dashed rgba(255,255,255,.35);font-weight:600}
+.gcard.paid li{border-color:rgba(59,42,0,.22)}
+.gcard li::before{content:"";position:absolute;left:2px;top:15px;width:16px;height:16px;border-radius:50%}
+.free li::before{background:var(--sun)}.paid li::before{background:var(--deep)}
+.gcard .btn{margin-top:auto;align-self:flex-start}
+.free .btn{background:#fff;color:var(--deep)}.paid .btn{background:var(--deep);color:#fff}
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px}
+.who div{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:24px}
+.who b{display:block;font-size:17px;margin-bottom:4px}
+.who p{margin:0;color:var(--mute);font-size:15.5px}
+
+/* list signup */
+.list{background:var(--deep);color:#fff}
+.list .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.list p{color:#cfe8ea;margin:16px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.row input{flex:1 1 220px}
+
+/* forms */
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+input,select,textarea{width:100%;font:16px Montserrat,system-ui,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:50px}
+.list input{border-color:transparent;color:#10323B;background:#fff}
+textarea{min-height:110px;resize:vertical}
+select{-webkit-appearance:none;-moz-appearance:none;appearance:none;cursor:pointer;padding-right:46px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M6%209l6%206%206-6%27%20fill%3D%27none%27%20stroke%3D%27%230B4C5F%27%20stroke-width%3D%272.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:20px 20px;box-shadow:none;text-overflow:ellipsis;font-weight:500}
+select::-ms-expand{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) select{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M6%209l6%206%206-6%27%20fill%3D%27none%27%20stroke%3D%27%235fd0d6%27%20stroke-width%3D%272.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E")}}
+:root[data-theme=dark] select{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M6%209l6%206%206-6%27%20fill%3D%27none%27%20stroke%3D%27%235fd0d6%27%20stroke-width%3D%272.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E")}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.field{margin-bottom:16px}
+.note{font-size:14.5px;margin-top:12px;min-height:1.4em;font-weight:600}
+.hp{position:absolute;left:-9999px}
+
+/* host */
+.host{background:var(--card);border-block:2px solid var(--line)}
+.host .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.qual{background:var(--bg);border:3px solid var(--edge);border-radius:22px;padding:24px;box-shadow:0 8px 0 var(--edge)}
+.qual h3{font-size:30px;margin-bottom:4px}
+.qual>p{color:var(--mute);font-size:15px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:2px dashed var(--line);cursor:pointer;font-weight:600;font-size:15.5px;margin:0}
+.chk input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.chk span{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--edge);background:var(--card);display:grid;place-items:center;transition:background .15s}
+.chk input:checked+span{background:var(--sun)}
+.chk input:checked+span::after{content:"";width:10px;height:6px;border-left:3px solid var(--sunink);border-bottom:3px solid var(--sunink);transform:rotate(-45deg) translate(1px,-1px)}
+.meter{height:14px;border-radius:999px;background:var(--line);overflow:hidden;margin:14px 0 10px}
+.meter div{height:100%;width:0;background:var(--teal);transition:width .25s}
+.verdict{font-weight:700;margin:0;min-height:3.2em}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:clamp(36px,5vw,56px) 0}
+.split>div{border-radius:22px;padding:24px;border:3px solid var(--edge)}
+.split ul{padding-left:22px}
+.split .me{background:var(--teal);color:#fff}
+.split .you{background:var(--bg)}
+.split h3{font-size:30px;margin-bottom:10px}
+.split ul{margin:0;padding-left:20px}
+.split li{margin:6px 0;font-weight:500}
+
+.formcard{background:var(--card);border:3px solid var(--edge);border-radius:22px;padding:clamp(20px,3vw,30px);box-shadow:0 8px 0 var(--edge);color:var(--ink)}
+.host .formcard{background:var(--bg)}
+.formcard h3{margin-bottom:16px}
+.photo{margin:24px 0 0;max-width:420px}
+.photo img{display:block;width:100%;height:auto;border-radius:22px;border:3px solid var(--edge);box-shadow:0 8px 0 var(--edge)}
+.photo figcaption{font-size:14px;color:var(--mute);font-weight:500;margin-top:16px}
+.inside{margin:0 0 clamp(44px,6vw,72px)}
+.ihead{max-width:680px;margin-bottom:28px}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.gal figure{margin:0}
+.gal img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:22px;border:3px solid var(--edge);box-shadow:0 8px 0 var(--edge)}
+.gal figcaption{font-size:14px;color:var(--mute);font-weight:600;margin-top:16px;text-align:center}
+.formwrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
+
+/* about */
+.about .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.facts div{border:2px solid var(--line);border-radius:14px;padding:18px 12px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.facts b{display:block;font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.03em;font-size:clamp(32px,3.6vw,40px);color:var(--tealtx);line-height:1.05}
+.facts span{font-size:14px;color:var(--mute);font-weight:500;margin-top:4px}
+.social{margin-top:24px}
+
+/* faq */
+.faq{background:var(--card);border-block:2px solid var(--line)}
+.faq .in{max-width:860px}
+.faq h3{font-size:28px;color:var(--tealtx);margin:32px 0 4px}
+details{border-bottom:2px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 44px 18px 0;font-weight:700;font-size:17.5px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:28px;font-weight:500;color:var(--tealtx)}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);padding-right:20px}
+
+/* contact */
+.contact .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
+
+.mail{display:inline-flex;align-items:center;gap:10px;margin-top:24px;font-weight:700;font-size:17px;color:var(--tealtx);text-decoration:none;overflow-wrap:anywhere}
+.mail svg{width:22px;height:22px;flex:none}
+.mail:hover{text-decoration:underline}
+.mailnote{font-size:14px;color:var(--mute);margin:6px 0 0}
+/* closing */
+.close{background:var(--teal);color:#fff;text-align:center}
+.close .lede{color:#e6f7f8;margin:16px auto 0}
+.close .btns{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:24px}
+
+/* footer */
+footer{background:var(--edge);color:#cfe8ea;padding:36px max(5vw,16px) 44px;font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center}
+footer .brand .bt span{color:var(--sun)}footer .brand b{color:#5fd0d6}
+.soc{display:flex;flex-wrap:wrap;gap:12px}
+.soc a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 16px;border:2px solid rgba(255,255,255,.3);border-radius:12px;text-decoration:none;color:#fff;font-weight:600}
+.about .soc a{color:var(--ink);border-color:var(--line);background:var(--card)}
+.soc a:hover{border-color:var(--sun)}
+.soc svg{width:18px;height:18px;flex:none}
+.fine{flex-basis:100%;font-size:13px;color:#9fc2c8;margin:8px 0 0;max-width:80ch}
+
+@media(max-width:900px){
+ .hero .in,.host .top,.formwrap,.about .in,.contact .in,.list .in{grid-template-columns:minmax(0,1fr)}
+ .hero .plaque{order:-1;max-width:300px}
+ .about .plaque{max-width:260px}
+}
+@media(max-width:720px){
+ nav .in{flex-wrap:wrap;padding-bottom:4px}.links{flex-basis:100%;gap:4px 18px}
+ .cards,.split,.who{grid-template-columns:minmax(0,1fr)}
+ .strip .in{flex-direction:column;align-items:flex-start;width:max-content;max-width:100%;margin:0 auto;gap:8px}
+}
+@media(max-width:560px){
+ .paths,.grid2,.facts{grid-template-columns:minmax(0,1fr)}
+ .gcard{padding:22px}.gcard .btn{align-self:stretch}
+ .close .btn{flex:1 1 100%}
+}
+@media(max-width:400px){.brand{font-size:23px;gap:10px}.brand img{height:36px}}
+</style>
+</head>
+<body>
+
+<nav>
+ <div class="in">
+  <a class="brand" href="#top"><img src="images/logo-icon.png" alt=""><span class="bt"><span>Sunshine State</span> <b>Vending</b></span></a>
+  <div class="links">
+   <a href="#guides">Guides</a><a href="#locations">For Businesses</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a class="cta js-free" href="#">Free Guide</a>
+  </div>
+ </div>
+</nav>
+
+<header class="band hero" id="top">
+ <div class="in">
+  <div>
+   <span class="kick">Serving South Florida For 2 Years</span>
+   <h1>Vending Machines <span>And Vending Know-How</span></h1>
+   <p class="lede">Sunshine State Vending places and runs machines at businesses across South Florida, and shares what two years on the route have taught us through our guides.</p>
+   <div class="paths">
+    <a class="path p1" href="#guides"><small>I Want To Start Vending</small><b>Learn The Business</b><span>See The Guides →</span></a>
+    <a class="path p2" href="#locations"><small>I Own A Business</small><b>Get A Machine For $0</b><span>Check If You Qualify →</span></a>
+   </div>
+  </div>
+  <div class="plaque"><img src="images/logo.png" alt="Sunshine State Vending logo: a teal vending machine under a rising sun" width="739" height="760"></div>
+ </div>
+</header>
+
+<div class="strip">
+ <div class="in">
+  <div><i></i>Based In South Florida</div>
+  <div><i></i>2 Years In Business</div>
+  <div><i></i>Customized To Each Location</div>
+  <div><i></i>$0 Cost To Host A Machine</div>
+ </div>
+</div>
+
+<section class="band guides" id="guides">
+ <div class="in">
+  <div class="head">
+   <span class="kick">The Guides</span>
+   <h2>Start Free. Go Deeper When You're Ready.</h2>
+   <p class="lede">Find out if vending fits you in five minutes, then follow the full step-by-step plan.</p>
+  </div>
+  <div class="cards">
+   <article class="gcard free">
+    <span class="stamp">Free · Interactive</span>
+    <h3>The Vending Reality Check</h3>
+    <div class="price"><b>$0</b><span>About Five Minutes</span></div>
+    <p>An interactive vending machine you tap through. Each slot drops a real lesson, so you know what you're getting into before you buy anything.</p>
+    <ul>
+     <li>What It Really Costs To Start</li>
+     <li>How Many Hours A Week A Route Takes</li>
+     <li>A Calculator To Test Your Own Numbers</li>
+    </ul>
+    <a class="btn js-free" href="#">Open The Free Guide</a>
+   </article>
+   <article class="gcard paid">
+    <span class="stamp">The Full Package</span>
+    <h3>The Vending Guide: Step By Step</h3>
+    <div class="price"><b>$49.99</b><span>Instant Download</span></div>
+    <p>A 130-page book that takes you through all ten phases, from the idea to your first sale, plus the tools we use on our own route.</p>
+    <ul>
+     <li>The 130-Page Step-By-Step Guide</li>
+     <li>Purchasing A Used Machine Checklist</li>
+     <li>Vending Agreement Template (Editable Word File)</li>
+     <li>Exit Operations And Troubleshooting</li>
+     <li>Machine Maintenance Instructions</li>
+    </ul>
+    <a class="btn js-paid" href="#">Get The Full Package</a>
+   </article>
+  </div>
+  <div class="who">
+   <div><b>New To Vending?</b><p>Start with the free guide. If the numbers work for you, the full guide walks you through every step from there.</p></div>
+   <div><b>Already Have Machines?</b><p>The checklist, agreement template, maintenance instructions and troubleshooting guide are built for running and fixing a route.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band list" id="list">
+ <div class="in">
+  <div>
+   <h2>Get Vending Tips By Email</h2>
+   <p>New lessons from the route, plus a heads-up when new templates come out. No spam.</p>
+  </div>
+  <form name="email-list" method="POST" action="https://api.web3forms.com/submit" class="js-form">
+   <p class="hp"><label>Leave This Empty <input type="checkbox" name="botcheck" tabindex="-1"></label></p>
+   <label for="l-email" style="color:#cfe8ea">Email Address</label>
+   <div class="row">
+    <input id="l-email" type="email" name="email" placeholder="you@email.com" required autocomplete="email">
+    <button class="btn b-sun" type="submit">Sign Me Up</button>
+   </div>
+   <div class="note" aria-live="polite"></div>
+  </form>
+ </div>
+</section>
+
+<section class="band host" id="locations">
+ <div class="in">
+  <div class="top">
+   <div>
+    <span class="kick">For South Florida Businesses</span>
+    <h2>A Vending Machine At Your Business, For $0</h2>
+    <p class="lede">If your gym, office, shop or building has steady foot traffic, a machine gives your people snacks and drinks on the spot. It costs your business zero. We bring it, stock it and take care of it.</p>
+    <div class="act"><a class="btn b-sun" href="#request">Request A Machine</a></div>
+   </div>
+   <div class="qual" id="qualify">
+    <h3>Does Your Spot Qualify?</h3>
+    <p>Check everything that fits your location.</p>
+    <div id="checks"></div>
+    <div class="meter" aria-hidden="true"><div id="bar"></div></div>
+    <p class="verdict" id="verdict" aria-live="polite"></p>
+   </div>
+  </div>
+
+  <div class="split">
+   <div class="me"><h3>What We Handle</h3><ul><li>The machine, delivery and setup, at $0 to you</li><li>Keeping it stocked</li><li>Cleaning, service and repairs</li><li>Customizing what goes in the machine for your crowd</li></ul></div>
+   <div class="you"><h3>What You Provide</h3><ul><li>A spot inside or under cover</li><li>A standard electrical outlet nearby</li><li>Access during business hours for restocking</li><li>One contact person</li></ul></div>
+  </div>
+
+  <div class="inside">
+   <div class="ihead">
+    <span class="kick">Inside Our Machines</span>
+    <h2>Stocked For Your Crowd</h2>
+    <p class="lede">Name brands people actually want, from chips and candy to protein shakes and sports drinks. Every machine is stocked for the people who use it.</p>
+   </div>
+   <div class="gal">
+    <figure><img src="images/stock1.jpg" alt="A snack machine stocked with Skittles, M&amp;M's, Reese's, Kit Kat, Doritos, Takis and Pop-Tarts" width="1200" height="1500"><figcaption>Snack and candy machine</figcaption></figure>
+    <figure><img src="images/stock2.jpg" alt="A combo machine with snacks on top and Powerade, Gatorade, protein shakes and sodas below" width="1200" height="1500"><figcaption>Snack and drink combo machine</figcaption></figure>
+   </div>
+  </div>
+
+  <div class="formwrap" id="request">
+   <div>
+    <h2>Request A Machine</h2>
+    <p class="lede">Tell us about your location. We'll reach out to talk about foot traffic, space and what your people would buy. No obligation.</p>
+    <figure class="photo"><img src="images/placement.jpg" alt="Two custom-wrapped Sunshine State Vending machines at a school in South Florida" width="1200" height="1342"><figcaption>Custom-wrapped machines at one of our South Florida locations.</figcaption></figure>
+   </div>
+   <div class="formcard">
+    <form name="location-request" method="POST" action="https://api.web3forms.com/submit" class="js-form">
+     <input type="hidden" name="qualify-score" id="qscore" value="">
+     <p class="hp"><label>Leave This Empty <input type="checkbox" name="botcheck" tabindex="-1"></label></p>
+     <div class="grid2">
+      <div class="field"><label for="h-name">Your Name</label><input id="h-name" name="name" required autocomplete="name"></div>
+      <div class="field"><label for="h-biz">Business Name</label><input id="h-biz" name="business" required autocomplete="organization"></div>
+      <div class="field"><label for="h-type">Type Of Business</label>
+       <select id="h-type" name="business-type" required>
+        <option value="">Choose One</option><option>Gym Or Fitness Studio</option><option>Office</option><option>Retail Shop</option><option>Apartment Or Condo Building</option><option>Auto Shop Or Dealership</option><option>Warehouse Or Industrial</option><option>School Or Church</option><option>Other</option>
+       </select></div>
+      <div class="field"><label for="h-city">City</label><input id="h-city" name="city" required placeholder="e.g. Vero Beach" autocomplete="address-level2"></div>
+      <div class="field"><label for="h-people">People Per Day (Roughly)</label>
+       <select id="h-people" name="people-per-day"><option value="">Not Sure</option><option>Under 50</option><option>50 To 100</option><option>100 To 250</option><option>250+</option></select></div>
+      <div class="field"><label for="h-phone">Phone</label><input id="h-phone" type="tel" name="phone" required autocomplete="tel"></div>
+     </div>
+     <div class="field"><label for="h-email">Email</label><input id="h-email" type="email" name="email" autocomplete="email"></div>
+     <div class="field"><label for="h-msg">Anything Else? (Optional)</label><textarea id="h-msg" name="message" placeholder="Where a machine could go, what people ask for…"></textarea></div>
+     <button class="btn b-sun" type="submit">Send Request</button>
+     <div class="note" aria-live="polite"></div>
+    </form>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band about" id="about">
+ <div class="in">
+  <div class="plaque"><img src="images/logo.png" alt="" width="739" height="760"></div>
+  <div>
+   <span class="kick">About Us</span>
+   <h2>About Sunshine State Vending</h2>
+   <p class="lede">Sunshine State Vending has been placing and running vending machines across South Florida for two years. Every machine is set up, stocked and serviced by us, and customized to the people who use it.</p>
+   <p>Everything we've learned on the route, the wins and the expensive lessons, goes into our guides, so new operators can start smarter.</p>
+   <p>The business was founded by Christian Marques, who built the route from the ground up and still runs it day to day. Follow along on our socials to see how it works behind the scenes.</p>
+   <div class="facts">
+    <div><b>2 Years</b><span>In Business</span></div>
+    <div><b>$0</b><span>Cost To Host A Machine</span></div>
+    <div><b>South FL</b><span>Where We Operate</span></div>
+   </div>
+   <div class="soc social">
+    <a class="js-ig" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a>
+    <a class="js-yt" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>YouTube</a>
+    <a class="js-tt" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.9 3.8 4.1 4v3.4c-1.5 0-2.9-.4-4.1-1.2v6.3c0 3.4-2.7 6-6.1 6S4.4 18.9 4.4 15.5s2.7-6 6.1-6c.3 0 .7 0 1 .1v3.5c-.3-.1-.7-.2-1-.2-1.4 0-2.6 1.2-2.6 2.6s1.2 2.6 2.6 2.6 2.6-1.2 2.6-2.6V3h3.5z"/></svg>TikTok</a>
+    <a class="js-fb" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v8h4v-8h3l.5-4h-3.5V9c0-.6.4-1 1-1z"/></svg>Facebook</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band faq" id="faq">
+ <div class="in">
+  <h2>Questions People Ask</h2>
+  <h3>About The Guides</h3>
+  <details><summary>Is This For Complete Beginners?</summary><p>Yes. The free guide is built for people still deciding whether vending is for them, and the full guide starts at the very first step. If you already own machines, the checklists, agreement template, maintenance instructions and troubleshooting guide are made for running and fixing an existing route.</p></details>
+  <details><summary>Do I Have To Live In Florida?</summary><p>No. Our experience comes from South Florida, but finding locations, buying machines, stocking and servicing work the same way in most places. Check your own state and city for permits and taxes.</p></details>
+  <details><summary>Is The Free Guide Really Free?</summary><p>Yes. Enter your email on our Gumroad page and you'll get instant access to the interactive guide. No payment and no card needed.</p></details>
+  <details><summary>How Do I Get The Full Package After I Buy?</summary><p>Checkout runs through Gumroad. You get an instant download of the 130-page guide and every companion file right after you pay.</p></details>
+  <details><summary>Is The Guide Financial Or Legal Advice?</summary><p>No. It shares our real-world experience for educational purposes. Results vary by location, machine, product and market.</p></details>
+  <h3>About Getting A Machine</h3>
+  <details><summary>What Do I Need To Provide?</summary><p>A spot for the machine, a standard electrical outlet nearby, access for restocking during your business hours, and one person we can contact.</p></details>
+  <details><summary>Who Stocks And Fixes The Machine?</summary><p>We do. Stocking, cleaning, service and repairs are all on us.</p></details>
+  <details><summary>Can I Choose What Goes In The Machine?</summary><p>Yes. We customize every machine for its location. Tell us what your people ask for, or leave it to us. We know what sells.</p></details>
+  <details><summary>Which Areas Do You Serve?</summary><p>South Florida. If you're not sure your location is in range, send a request and we'll let you know.</p></details>
+  <details><summary>What Does It Cost My Business?</summary><p>Zero. The machine, setup, stocking and service cost your business $0. All you provide is the spot and a standard outlet.</p></details>
+ </div>
+</section>
+
+<section class="band contact" id="contact">
+ <div class="in">
+  <div>
+   <span class="kick">Contact</span>
+   <h2>Got A Question?</h2>
+   <p class="lede">About the guides, your route or a machine for your business, send us a message and we'll get back to you.</p>
+   <a class="mail" href="mailto:sunshinestatevendingfl@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>sunshinestatevendingfl@gmail.com</a>
+   <p class="mailnote">Or email us directly.</p>
+  </div>
+  <div class="formcard">
+   <form name="contact" method="POST" action="https://api.web3forms.com/submit" class="js-form">
+    <p class="hp"><label>Leave This Empty <input type="checkbox" name="botcheck" tabindex="-1"></label></p>
+    <div class="grid2">
+     <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" required autocomplete="name"></div>
+     <div class="field"><label for="c-email">Email</label><input id="c-email" type="email" name="email" required autocomplete="email"></div>
+    </div>
+    <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="message" required></textarea></div>
+    <button class="btn b-deep" type="submit">Send Message</button>
+    <div class="note" aria-live="polite"></div>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section class="band close">
+ <div class="in">
+  <h2>Ready When You Are</h2>
+  <p class="lede">Learn the business, or put a machine to work at yours.</p>
+  <div class="btns">
+   <a class="btn b-white js-free" href="#">Try The Free Guide</a>
+   <a class="btn b-sun" href="#request">Request A Machine</a>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="in">
+  <a class="brand" href="#top"><img src="images/logo-icon.png" alt=""><span class="bt"><span>Sunshine State</span> <b>Vending</b></span></a>
+  <div class="soc">
+   <a class="js-ig" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a>
+   <a class="js-yt" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>YouTube</a>
+   <a class="js-tt" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.9 3.8 4.1 4v3.4c-1.5 0-2.9-.4-4.1-1.2v6.3c0 3.4-2.7 6-6.1 6S4.4 18.9 4.4 15.5s2.7-6 6.1-6c.3 0 .7 0 1 .1v3.5c-.3-.1-.7-.2-1-.2-1.4 0-2.6 1.2-2.6 2.6s1.2 2.6 2.6 2.6 2.6-1.2 2.6-2.6V3h3.5z"/></svg>TikTok</a>
+   <a class="js-fb" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v8h4v-8h3l.5-4h-3.5V9c0-.6.4-1 1-1z"/></svg>Facebook</a>
+   <a href="mailto:sunshinestatevendingfl@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>sunshinestatevendingfl@gmail.com</a>
+   <a class="js-paid" href="#">Gumroad Store</a>
+  </div>
+  <p class="fine">© <span class="js-year"></span> Sunshine State Vending. The guides share real-world experience for educational purposes only and are not legal, tax or financial advice. Results vary.</p>
+ </div>
+</footer>
+
+<script src="form-config.js"></script>
+<script>
+{
+ /* Edit these links in one place */
+ const LINKS = {
+  free: 'https://sunshinestatevending.gumroad.com/l/vending-reality-check', /* free Gumroad listing (collects emails) */
+  paid: 'https://sunshinestatevending.gumroad.com/l/vendingstep-by-stepguide',
+  instagram: 'https://www.instagram.com/sunshine_state_vending/',
+  youtube: 'https://www.youtube.com/@sunshine_state_vending',
+  tiktok: 'https://www.tiktok.com/@sunshinestatevending',
+  facebook: 'https://www.facebook.com/profile.php?id=61592041624375'
+ };
+ const set = (sel, url) => document.querySelectorAll(sel).forEach(a => {
+  if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; } else { a.style.display = 'none'; }
+ });
+ set('.js-free', LINKS.free); set('.js-paid', LINKS.paid); set('.js-ig', LINKS.instagram); set('.js-yt', LINKS.youtube); set('.js-tt', LINKS.tiktok); set('.js-fb', LINKS.facebook);
+ document.querySelectorAll('.js-year').forEach(s => s.textContent = new Date().getFullYear());
+
+ /* Qualify checklist */
+ const items = [
+  'At Least 50 People Come Through Each Day',
+  'People Wait, Work Or Hang Out There',
+  'A Standard Outlet Is Close By',
+  'Room For A Machine (About 3 Ft Wide)',
+  'Someone Can Let Us In To Restock'
+ ];
+ const box = document.getElementById('checks'), bar = document.getElementById('bar'), verdict = document.getElementById('verdict'), qs = document.getElementById('qscore');
+ box.innerHTML = items.map((t, i) => '<label class="chk"><input type="checkbox" id="q' + i + '"><span></span>' + t + '</label>').join('');
+ const score = () => {
+  const n = box.querySelectorAll('input:checked').length;
+  bar.style.width = (n / items.length * 100) + '%';
+  qs.value = n + ' of ' + items.length;
+  verdict.textContent = n === 0 ? '0 of 5 checked.'
+   : n < 3 ? n + ' of 5. It could still work. Tell us about your spot and we\'ll take a look.'
+   : n < 5 ? n + ' of 5. Looking good! Send a request below.'
+   : '5 of 5. Your spot sounds like a great fit. Send a request below!';
+ };
+ box.addEventListener('change', score); score();
+
+ /* Forms post to Netlify Forms once the site is hosted on Netlify */
+ document.querySelectorAll('.js-form').forEach(form => {
+  form.addEventListener('submit', async e => {
+   e.preventDefault();
+   const note = form.querySelector('.note'), btn = form.querySelector('button[type=submit]');
+   btn.disabled = true; note.textContent = 'Sending…';
+   try {
+    await window.ssvSend(form);
+    form.reset(); if (form.getAttribute('name') === 'location-request') score();
+    note.textContent = form.getAttribute('name') === 'email-list' ? "You're On The List. Talk Soon!" : "Got It, Thanks! We'll Get Back To You Soon.";
+   } catch (err) {
+    note.textContent = err.message === 'nokey' ? "Forms aren't connected yet. Please email sunshinestatevendingfl@gmail.com." : "Something went wrong. Please try again, or email sunshinestatevendingfl@gmail.com.";
+   } finally { btn.disabled = false; }
+  });
+ });
+}
+</script>
+</body>
+</html>
